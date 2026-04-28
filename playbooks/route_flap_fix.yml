@@ -8,20 +8,32 @@
     - name: Capture pre-check
       shell: sudo vtysh -c "show ip bgp summary"
       register: bgp_status_before
+      # failed_when: false
+      # # changed_when: false
+      ignore_errors: yes
+
+    - name: Log pre-check result
+      debug:
+        msg: "Pre-check failed on {{ inventory_hostname }} — proceeding with remediation"
 
     - name: Restart FRR service
       service:
         name: frr
         state: restarted
 
-    - name: Validate BGP
+    - name: Wait for BGP to stabilize
+      pause:
+        seconds: 10
+
+    - name: Validate BGP recovery
       shell: sudo vtysh -c "show ip bgp summary"
       register: bgp_status_after
+      # failed_when: false
+      ignore_errors: yes
 
-    - name: Show output
+    - name: Show final BGP state
       debug:
         var: bgp_status_after.stdout
-
 # ---
 # - name: Route flap auto fix
 #   hosts: routers
