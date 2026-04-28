@@ -1,0 +1,17 @@
+---
+- name: Fix MTU mismatch
+  hosts: routers
+  become: yes
+
+  tasks:
+    - name: Update MTU
+      shell: sudo ip link set dev eth0 mtu 1500
+# ---
+# - name: Fix MTU mismatch
+#   hosts: routers
+#   tasks:
+#     - name: Set MTU
+#       cisco.ios.ios_config:
+#         parents: interface Gig0/1
+#         lines:
+#           - mtu 1500

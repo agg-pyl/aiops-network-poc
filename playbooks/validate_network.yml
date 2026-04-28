@@ -1,0 +1,9 @@
+---
+- name: Validate network
+  hosts: routers
+
+  tasks:
+    - name: Check BGP
+      cisco.ios.ios_command:
+        commands:
+          - show ip bgp summary

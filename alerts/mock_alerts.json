@@ -1,0 +1,12 @@
+[
+  {
+    "type": "route_flap",
+    "device": "r1",
+    "severity": "critical"
+  },
+  {
+    "type": "mtu_mismatch",
+    "device": "r2",
+    "severity": "high"
+  }
+]

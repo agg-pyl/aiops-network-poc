@@ -1,0 +1,44 @@
+---
+- name: Route flap auto fix
+  hosts: routers
+  become: yes
+  gather_facts: no
+
+  tasks:
+    - name: Capture pre-check
+      shell: sudo vtysh -c "show ip bgp summary"
+      register: bgp_status_before
+
+    - name: Restart FRR service
+      service:
+        name: frr
+        state: restarted
+
+    - name: Validate BGP
+      shell: sudo vtysh -c "show ip bgp summary"
+      register: bgp_status_after
+
+    - name: Show output
+      debug:
+        var: bgp_status_after.stdout
+
+# ---
+# - name: Route flap auto fix
+#   hosts: routers
+#   gather_facts: no
+
+#   tasks:
+#     - name: Capture pre-check
+#       cisco.ios.ios_command:
+#         commands:
+#           - show ip bgp summary
+
+#     - name: Soft clear BGP
+#       cisco.ios.ios_command:
+#         commands:
+#           - clear ip bgp 10.10.1.2 soft
+
+#     - name: Validate convergence
+#       cisco.ios.ios_command:
+#         commands:
+#           - show ip bgp summary

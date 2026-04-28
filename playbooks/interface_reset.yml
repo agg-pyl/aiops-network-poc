@@ -1,0 +1,21 @@
+---
+- name: Interface reset
+  hosts: routers
+  become: yes
+
+  tasks:
+    - name: Bring interface down
+      shell: sudo ip link set eth0 down
+
+    - name: Bring interface up
+      shell: sudo ip link set eth0 up
+# ---
+# - name: Reset interface
+#   hosts: routers
+#   tasks:
+#     - name: Bounce interface
+#       cisco.ios.ios_config:
+#         parents: interface Gig0/1
+#         lines:
+#           - shutdown
+#           - no shutdown
