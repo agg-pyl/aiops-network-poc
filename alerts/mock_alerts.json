@@ -8,5 +8,10 @@
     "type": "mtu_mismatch",
     "device": "r2",
     "severity": "high"
+  },
+  {
+    "type": "interface_down",
+    "device": "r2",
+    "severity": "critical"
   }
 ]
