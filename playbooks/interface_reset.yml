@@ -2,13 +2,20 @@
 - name: Interface reset
   hosts: routers
   become: yes
+  gather_facts: no
 
   tasks:
-    - name: Bring interface down
-      shell: sudo ip link set eth0 down
-
     - name: Bring interface up
-      shell: sudo ip link set eth0 up
+      shell: sudo ip link set ens5 up
+
+    - name: Validate interface
+      shell: ip link show ens5
+      register: int_status
+
+    - name: Show interface state
+      debug:
+        var: int_status.stdout
+
 # ---
 # - name: Reset interface
 #   hosts: routers
